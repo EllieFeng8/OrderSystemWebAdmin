@@ -1,0 +1,6 @@
+{
+  "name": "鮮甜日嚐 點菜系統網頁後台",
+  "description": "台灣單店餐飲營運管理系統 — 涵蓋營運總覽、菜單管理、訂單管理、訂位與預訂、庫存採購、財務管理與店鋪設定。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
