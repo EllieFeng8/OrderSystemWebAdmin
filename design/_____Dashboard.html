@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>營運總覽 — 鮮甜日嚐 營運管理後台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb0bbf449c4b8ee6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C8D4C',
+        'primary-hover': '#3E6634',
+        'primary-active': '#235117',
+        'on-primary': '#021E00',
+        'primary-solid': '#3E6634',
+        'on-primary-solid': '#FFFFFF',
+        'primary-light': '#EAF1E6',
+        'secondary': '#A2AEA2',
+        'accent': '#D5A15D',
+        'sidebar': '#FFFFFF',
+        'on-sidebar': '#29352B',
+        'sidebar-muted': '#647065',
+        'sidebar-active': '#EAF1E6',
+        'background': '#F7F8F4',
+        'on-background': '#29352B',
+        'surface': '#FFFFFF',
+        'on-surface': '#29352B',
+        'surface-hover': '#F0F5EC',
+        'text-secondary': '#647065',
+        'text-muted': '#566157',
+        'border': '#E6EAE1',
+        'control-border': '#72796D',
+        'disabled-bg': '#F0F5EC',
+        'disabled-text': '#596054',
+        'success': '#235117',
+        'success-bg': '#EAF1E6',
+        'warning': '#7F5619',
+        'warning-bg': '#FFEEDD',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FFEDEA',
+        'info': '#3A5F7D',
+        'info-bg': '#EBF2F7',
+        'focus': '#235117',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'sidebar-width': '232px',
+        'sidebar-collapsed': '72px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'kpi': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['30px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '1.4', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '1.4', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.5', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '1.5', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.4', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" aria-label="主導航" class="fixed inset-y-0 left-0 z-40 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <!-- Brand & Collapse -->
+      <div class="h-header-height px-space-4 flex items-center justify-between border-b border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-solid text-on-primary-solid shrink-0">
+            <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar text-balance">鮮甜日嚐</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted truncate">營運管理後台</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" aria-label="收合或展開側邊欄" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-sidebar transition-colors duration-state-change">
+          <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="關閉導航選單" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Groups -->
+      <nav class="flex-1 overflow-y-auto py-space-4 px-space-3 flex flex-col gap-space-6">
+        <!-- Group: 營運管理 -->
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">營運管理</p>
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md bg-sidebar-active text-primary-solid font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="sidebar-label">營運總覽</span>
+          </a>
+          <a href="#menu" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">菜單管理</span>
+          </a>
+          <a href="#orders" class="flex items-center justify-between gap-space-2 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-space-3 min-w-0">
+              <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="sidebar-label">訂單管理</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="sidebar-pending-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="#reservations" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="calendar-clock" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">訂位與預訂</span>
+          </a>
+        </div>
+
+        <!-- Group: 店鋪經營 -->
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">店鋪經營</p>
+          <a href="#inventory" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">庫存採購</span>
+          </a>
+          <a href="#finance" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="wallet" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">財務管理</span>
+          </a>
+        </div>
+
+        <!-- Group: 系統設定 -->
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">系統設定</p>
+          <a href="#settings" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">店鋪設定</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-space-4 border-t border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-2 text-sidebar-muted">
+          <span class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm">最後更新 18:28</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-header-height bg-surface border-b border-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導航選單" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-border text-on-surface hover:bg-surface-hover">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div class="flex items-center gap-space-3 min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">鮮甜日嚐 · 台北大安店</span>
+            <!-- COMPONENT: badge-success -->
+            <span id="store-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm">營業中</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-space-2 sm:gap-space-3 shrink-0">
+          <!-- 一鍵暫停/恢復接單 -->
+          <button id="pause-orders-btn" type="button" class="inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-danger border border-danger/40 font-label text-label-md hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger transition-colors duration-state-change">
+            <i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="hidden sm:inline">暫停接單</span>
+          </button>
+
+          <!-- 客戶端預覽 -->
+          <button type="button" onclick="showToast(&#39;已開啟客戶端手機點餐預覽（原型範例）&#39;)" class="hidden md:inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-md hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">客戶端預覽</span>
+          </button>
+
+          <!-- 通知 -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="查看系統通知（有未讀通知）" onclick="showToast(&#39;目前有 3 筆新訂單待接單、3 項原物料低於安全庫存&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-hover hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+
+          <!-- 帳號選單 -->
+          <div class="hidden sm:flex items-center gap-space-2 pl-space-2 border-l border-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-light text-primary-solid font-label text-label-md font-semibold">林</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">林店長</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PageWrapper -->
+      <main class="flex-1 p-space-4 lg:p-space-6 max-w-[1440px] w-full mx-auto flex flex-col gap-space-6">
+        <!-- Prototype Notice -->
+        <div role="note" class="flex flex-wrap items-center justify-between gap-space-2 px-space-4 py-space-2 rounded-md bg-info-bg text-info border border-info/20">
+          <div class="flex items-center gap-space-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">原型範例資料：畫面數值為台灣單店餐飲營運模擬數據，尚未串接正式後端 API。</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Asia/Taipei · 2026/12/10 18:28</span>
+        </div>
+
+        <!-- PageHeader -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">營運總覽</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">掌握今日營業現況、即時營運待辦與熱銷餐點表現</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-3">
+            <!-- Date Filter -->
+            <div role="group" aria-label="統計日期區間" class="inline-flex items-center bg-surface border border-border rounded-md p-space-1">
+              <button type="button" data-range="today" class="range-btn px-space-3 py-1.5 rounded-sm bg-primary-light text-primary-solid font-label text-label-md transition-colors duration-state-change">今日</button>
+              <button type="button" data-range="yesterday" class="range-btn px-space-3 py-1.5 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">昨日</button>
+              <button type="button" data-range="week" class="range-btn px-space-3 py-1.5 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">本週</button>
+            </div>
+
+            <!-- Primary Action -->
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showToast(&#39;已開啟手動建立訂單視窗（原型範例）&#39;)" class="inline-flex items-center justify-center gap-space-2 h-10 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">新增手動訂單</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Row 1: 4 KPI Cards -->
+        <section aria-label="核心營運指標" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-4 items-stretch">
+          <!-- KPI 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 id="kpi-rev-label" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">今日實收營業額</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-light text-primary-solid shrink-0">
+                <i data-lucide="banknote" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p id="kpi-rev-val" data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-primary-solid tabular-nums">NT$ 28,450</p>
+            <p id="kpi-rev-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">已扣除退款 · 較昨日 +12.4%</p>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 id="kpi-ord-label" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">有效訂單數</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-light text-primary-solid shrink-0">
+                <i data-lucide="receipt" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p id="kpi-ord-val" data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">42 筆</p>
+            <p id="kpi-ord-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">內用 28 筆 · 外帶 14 筆</p>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 id="kpi-aov-label" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">平均客單價</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-light text-primary-solid shrink-0">
+                <i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p id="kpi-aov-val" data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">NT$ 677</p>
+            <p id="kpi-aov-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">實收營業額 ÷ 有效訂單數</p>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 id="kpi-res-label" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">今日訂位數</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary-light text-primary-solid shrink-0">
+                <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p id="kpi-res-val" data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">16 組</p>
+            <p id="kpi-res-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">已報到 9 組 · 待到店 7 組</p>
+          </article>
+        </section>
+
+        <!-- Row 2: 即時待處理事項 (不受統計日期影響) -->
+        <section aria-label="即時待處理事項" class="flex flex-col gap-space-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-space-2">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">即時營運待辦</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">即時狀態 · 不受上方統計日期篩選影響</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-3">
+            <!-- 待接單 -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#pending-orders-section" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-lg p-space-4 hover:bg-surface-hover hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change flex items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-warning-bg text-warning shrink-0">
+                  <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">待接單</h3>
+                  <p id="todo-pending-count" data-design-text-token="title-lg" class="font-title text-title-lg text-warning tabular-nums">3 筆</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i>
+            </a>
+
+            <!-- 即將到店 -->
+            <a href="#reservations" onclick="showToast(&#39;篩選條件：今日即將到店訂位（2 組）&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-lg p-space-4 hover:bg-surface-hover hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change flex items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-info-bg text-info shrink-0">
+                  <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">即將到店</h3>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">2 組</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i>
+            </a>
+
+            <!-- 待取餐 -->
+            <a href="#orders" onclick="showToast(&#39;篩選條件：外帶待取餐訂單（4 筆）&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-lg p-space-4 hover:bg-surface-hover hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change flex items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-light text-primary-solid shrink-0">
+                  <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">待取餐</h3>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">4 筆</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i>
+            </a>
+
+            <!-- 庫存不足 -->
+            <a href="#inventory" onclick="showToast(&#39;篩選條件：低於安全庫存原物料（3 項）&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-lg p-space-4 hover:bg-surface-hover hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change flex items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-danger-bg text-danger shrink-0">
+                  <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">庫存不足</h3>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">3 項</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i>
+            </a>
+
+            <!-- 售完商品 -->
+            <a href="#menu" onclick="showToast(&#39;篩選條件：已售完商品（2 項）&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-lg p-space-4 hover:bg-surface-hover hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change flex items-center justify-between gap-space-3">
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-disabled-bg text-text-secondary shrink-0">
+                  <i data-lucide="package-x" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">售完商品</h3>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">2 項</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-text-muted shrink-0" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Quick Actions Strip -->
+        <section aria-label="快速操作" class="bg-surface border border-border rounded-lg p-space-4 flex flex-wrap items-center justify-between gap-space-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">快速操作</span>
+          <div class="flex flex-wrap items-center gap-space-2">
+            <button type="button" onclick="showToast(&#39;開啟新增商品表單&#39;)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-primary-solid" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">新增商品</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;開啟新增電話訂位&#39;)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="calendar-plus" class="w-4 h-4 text-primary-solid" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">新增訂位</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;開啟一鍵商品售完設定&#39;)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="slash" class="w-4 h-4 text-warning" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">商品售完</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;開啟登記日常支出&#39;)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-md transition-colors duration-state-change">
+              <i data-lucide="file-minus" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">登記支出</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;進入今日結帳與對帳作業&#39;)" class="inline-flex items-center gap-space-2 h-9 px-space-3 rounded-md bg-primary-light text-primary-solid font-label text-label-md hover:bg-secondary/40 transition-colors duration-state-change">
+              <i data-lucide="calculator" class="w-4 h-4 text-primary-solid" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">今日結帳</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Row 3: Charts (營業額趨勢 & 熱銷商品 TOP 5) -->
+        <section aria-label="營運趨勢與排行" class="grid grid-cols-1 lg:grid-cols-12 gap-space-6 items-stretch">
+          <!-- Revenue Trend Chart (7 cols) -->
+          <article class="lg:col-span-7 bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col gap-space-4">
+            <header class="flex flex-wrap items-center justify-between gap-space-2">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">營業額趨勢</h2>
+                <p id="chart-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">單位：NT$ · 今日各時段實收金額（11:00–19:00）</p>
+              </div>
+              <div class="flex items-center gap-space-3">
+                <span class="inline-flex items-center gap-space-1.5 font-label text-label-sm text-text-secondary">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                  <span>實收營業額</span>
+                </span>
+              </div>
+            </header>
+
+            <!-- Clean SVG Bar Chart (zero-baseline, tabular values, no 3D) -->
+            <div class="flex-1 flex flex-col justify-end pt-space-2">
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 600 220" class="w-full min-w-[440px] h-52" role="img" aria-label="今日各時段實收營業額長條圖">
+                  <!-- Horizontal Gridlines (0 to 8000) -->
+                  <line x1="56" y1="180" x2="584" y2="180" stroke="#DEE5D6" stroke-width="1"></line>
+                  <line x1="56" y1="138" x2="584" y2="138" stroke="#DEE5D6" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="56" y1="96" x2="584" y2="96" stroke="#DEE5D6" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="56" y1="54" x2="584" y2="54" stroke="#DEE5D6" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="56" y1="12" x2="584" y2="12" stroke="#DEE5D6" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                  <!-- Y-axis Labels -->
+                  <text x="48" y="184" text-anchor="end" fill="#566157" font-size="11">0</text>
+                  <text x="48" y="142" text-anchor="end" fill="#566157" font-size="11">2,000</text>
+                  <text x="48" y="100" text-anchor="end" fill="#566157" font-size="11">4,000</text>
+                  <text x="48" y="58" text-anchor="end" fill="#566157" font-size="11">6,000</text>
+                  <text x="48" y="16" text-anchor="end" fill="#566157" font-size="11">8,000</text>
+
+                  <!-- Bars: 11:00 to 18:00 -->
+                  <g fill="#5C8D4C">
+                    <rect x="76" y="128" width="32" height="52" rx="4"></rect>
+                    <rect x="142" y="42" width="32" height="138" rx="4"></rect>
+                    <rect x="208" y="64" width="32" height="116" rx="4"></rect>
+                    <rect x="274" y="134" width="32" height="46" rx="4"></rect>
+                    <rect x="340" y="144" width="32" height="36" rx="4"></rect>
+                    <rect x="406" y="114" width="32" height="66" rx="4"></rect>
+                    <rect x="472" y="58" width="32" height="122" rx="4"></rect>
+                    <rect x="538" y="28" width="32" height="152" rx="4" fill="#3E6634"></rect>
+                  </g>
+
+                  <!-- Value labels on peak bars -->
+                  <text x="158" y="36" text-anchor="middle" fill="#29352B" font-size="11" font-weight="600">6,580</text>
+                  <text x="554" y="22" text-anchor="middle" fill="#29352B" font-size="11" font-weight="600">7,240</text>
+
+                  <!-- X-axis Labels -->
+                  <text x="92" y="200" text-anchor="middle" fill="#647065" font-size="11">11:00</text>
+                  <text x="158" y="200" text-anchor="middle" fill="#647065" font-size="11">12:00</text>
+                  <text x="224" y="200" text-anchor="middle" fill="#647065" font-size="11">13:00</text>
+                  <text x="290" y="200" text-anchor="middle" fill="#647065" font-size="11">14:00</text>
+                  <text x="356" y="200" text-anchor="middle" fill="#647065" font-size="11">15:00</text>
+                  <text x="422" y="200" text-anchor="middle" fill="#647065" font-size="11">16:00</text>
+                  <text x="488" y="200" text-anchor="middle" fill="#647065" font-size="11">17:00</text>
+                  <text x="554" y="200" text-anchor="middle" fill="#647065" font-size="11">18:00</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Top 5 Selling Items (5 cols) -->
+          <article class="lg:col-span-5 bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col gap-space-4">
+            <header class="flex items-center justify-between gap-space-2">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">熱銷商品 TOP 5</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">依今日銷售份數排序</p>
+              </div>
+              <a href="#menu" onclick="showToast(&#39;前往菜單管理查看完整銷售統計&#39;)" class="font-label text-label-md text-primary-solid hover:underline">查看菜單</a>
+            </header>
+
+            <ol class="flex flex-col gap-space-4">
+              <li class="flex flex-col gap-space-1.5">
+                <div class="flex items-center justify-between gap-space-2">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">1. 青醬松子義大利麵</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">18 份 · NT$ 6,120</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full rounded-full bg-primary-solid w-[90%]"></div>
+                </div>
+              </li>
+              <li class="flex flex-col gap-space-1.5">
+                <div class="flex items-center justify-between gap-space-2">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">2. 爐烤雞腿溫沙拉</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">14 份 · NT$ 4,480</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full rounded-full bg-primary w-[72%]"></div>
+                </div>
+              </li>
+              <li class="flex flex-col gap-space-1.5">
+                <div class="flex items-center justify-between gap-space-2">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">3. 松露野菇燉飯</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">11 份 · NT$ 4,180</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full rounded-full bg-primary w-[58%]"></div>
+                </div>
+              </li>
+              <li class="flex flex-col gap-space-1.5">
+                <div class="flex items-center justify-between gap-space-2">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">4. 西西里檸檬氣泡咖啡</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">11 份 · NT$ 1,760</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary w-[55%]"></div>
+                </div>
+              </li>
+              <li class="flex flex-col gap-space-1.5">
+                <div class="flex items-center justify-between gap-space-2">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">5. 焦糖海鹽巴斯克乳酪</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">9 份 · NT$ 1,620</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full rounded-full bg-accent w-[45%]"></div>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </section>
+
+        <!-- Row 4: 即時待接單摘要表 -->
+        <section id="pending-orders-section" aria-label="即時待接單" class="flex flex-col gap-space-3">
+          <div class="flex flex-wrap items-center justify-between gap-space-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">即時待接單</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">新訂單進單後請於 5 分鐘內確認接單，避免客戶久候</p>
+            </div>
+            <a href="#orders" onclick="showToast(&#39;前往完整訂單管理看板&#39;)" class="font-label text-label-md text-primary-solid hover:underline">前往訂單管理</a>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[720px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">
+                    <span data-design-text-token="label-md">訂單編號</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">
+                    <span data-design-text-token="label-md">用餐方式／桌號</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">
+                    <span data-design-text-token="label-md">餐點摘要</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">
+                    <span data-design-text-token="label-md">下單時間</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">
+                    <span data-design-text-token="label-md">狀態</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">
+                    <span data-design-text-token="label-md">金額</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-28">
+                    <span data-design-text-token="label-md">操作</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="pending-orders-tbody" class="divide-y divide-border">
+                <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">#042</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">
+                    <span data-design-text-token="body-md">內用 · A3 桌</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">青醬松子義大利麵 × 1、爐烤雞腿溫沙拉 × 1</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">
+                    <span data-design-text-token="body-md">18:24（4 分鐘前）</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 w-28">
+                    <!-- COMPONENT: badge-warning -->
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">待接單</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">
+                    <span data-design-text-token="body-md">NT$ 1,080</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <button type="button" onclick="acceptOrder(this, &#39;#042&#39;)" class="inline-flex items-center justify-center h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-sm hover:bg-primary-active transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">確認接單</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">#041</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">
+                    <span data-design-text-token="body-md">外帶自取 · 陳小姐</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">松露野菇燉飯 × 2、西西里檸檬氣泡咖啡 × 2</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">
+                    <span data-design-text-token="body-md">18:22（6 分鐘前）</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 w-28">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">待接單</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">
+                    <span data-design-text-token="body-md">NT$ 1,080</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <button type="button" onclick="acceptOrder(this, &#39;#041&#39;)" class="inline-flex items-center justify-center h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-sm hover:bg-primary-active transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">確認接單</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-hover transition-colors duration-state-change">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">
+                    <span data-design-text-token="body-md">#040</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">
+                    <span data-design-text-token="body-md">內用 · B1 桌</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">青醬松子義大利麵 × 1、焦糖海鹽巴斯克乳酪 × 1</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">
+                    <span data-design-text-token="body-md">18:19（9 分鐘前）</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 w-28">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">待接單</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">
+                    <span data-design-text-token="body-md">NT$ 520</span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <button type="button" onclick="acceptOrder(this, &#39;#040&#39;)" class="inline-flex items-center justify-center h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-sm hover:bg-primary-active transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">確認接單</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Pause/Resume Orders -->
+  <div id="pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pause-dialog-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/50 p-space-4">
+    <div class="bg-surface border border-border rounded-lg p-space-6 max-w-md w-full shadow-lg flex flex-col gap-space-4">
+      <div class="flex items-start justify-between gap-space-3">
+        <div class="flex items-center gap-space-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-danger-bg text-danger shrink-0">
+            <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <h2 id="pause-dialog-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">確認暫停接單？</h2>
+        </div>
+        <button type="button" id="close-pause-dialog" aria-label="關閉確認視窗" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-text-muted hover:bg-surface-hover hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="pause-dialog-desc" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+        暫停接單後，客戶端點餐頁面將立即顯示「目前暫停接單」，已送出的進行中訂單不受影響。
+      </p>
+      <div class="flex items-center justify-end gap-space-3 pt-space-2">
+        <button type="button" id="cancel-pause-btn" class="inline-flex items-center justify-center h-10 px-space-4 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-lg hover:bg-surface-hover">
+          <span data-design-text-token="label-lg">取消</span>
+        </button>
+        <button type="button" id="confirm-pause-btn" class="inline-flex items-center justify-center h-10 px-space-4 rounded-md bg-danger text-on-danger font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">確認暫停接單</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-space-6 right-space-6 z-50 hidden items-center gap-space-2 px-space-4 py-space-3 rounded-lg bg-primary-solid text-on-primary-solid shadow-lg font-label text-label-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile drawer toggle
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+
+      function openMobileMenu() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeMobileMenu() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+
+      // Desktop sidebar collapse toggle
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      let isCollapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-sidebar-width', !isCollapsed);
+          sidebar.classList.toggle('w-sidebar-collapsed', isCollapsed);
+          document.querySelectorAll('.sidebar-label').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+        });
+      }
+
+      // Date range switcher (keeps 即時營運待辦 intact)
+      const rangeData = {
+        today: {
+          revLabel: '今日實收營業額', revVal: 'NT$ 28,450', revSub: '已扣除退款 · 較昨日 +12.4%',
+          ordLabel: '有效訂單數', ordVal: '42 筆', ordSub: '內用 28 筆 · 外帶 14 筆',
+          aovLabel: '平均客單價', aovVal: 'NT$ 677', aovSub: '實收營業額 ÷ 有效訂單數',
+          resLabel: '今日訂位數', resVal: '16 組', resSub: '已報到 9 組 · 待到店 7 組',
+          chartSub: '單位：NT$ · 今日各時段實收金額（11:00–19:00）'
+        },
+        yesterday: {
+          revLabel: '昨日實收營業額', revVal: 'NT$ 25,310', revSub: '已扣除退款 NT$ 420',
+          ordLabel: '昨日有效訂單數', ordVal: '38 筆', ordSub: '內用 25 筆 · 外帶 13 筆',
+          aovLabel: '昨日平均客單價', aovVal: 'NT$ 666', aovSub: '實收營業額 ÷ 有效訂單數',
+          resLabel: '昨日訂位數', resVal: '14 組', resSub: '已報到 13 組 · 未到店 1 組',
+          chartSub: '單位：NT$ · 昨日各時段實收金額（11:00–21:00）'
+        },
+        week: {
+          revLabel: '本週實收營業額', revVal: 'NT$ 146,820', revSub: '2026/12/07–12/10 累計',
+          ordLabel: '本週有效訂單數', ordVal: '215 筆', ordSub: '內用 142 筆 · 外帶 73 筆',
+          aovLabel: '本週平均客單價', aovVal: 'NT$ 683', aovSub: '實收營業額 ÷ 有效訂單數',
+          resLabel: '本週訂位數', resVal: '68 組', resSub: '已報到 54 組 · 待到店 14 組',
+          chartSub: '單位：NT$ · 本週累計各時段營業額分布'
+        }
+      };
+
+      document.querySelectorAll('.range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.range-btn').forEach((b) => {
+            b.classList.remove('bg-primary-light', 'text-primary-solid');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-primary-light', 'text-primary-solid');
+          btn.classList.remove('text-text-secondary');
+          const d = rangeData[btn.dataset.range];
+          if (!d) return;
+          document.getElementById('kpi-rev-label').textContent = d.revLabel;
+          document.getElementById('kpi-rev-val').textContent = d.revVal;
+          document.getElementById('kpi-rev-sub').textContent = d.revSub;
+          document.getElementById('kpi-ord-label').textContent = d.ordLabel;
+          document.getElementById('kpi-ord-val').textContent = d.ordVal;
+          document.getElementById('kpi-ord-sub').textContent = d.ordSub;
+          document.getElementById('kpi-aov-label').textContent = d.aovLabel;
+          document.getElementById('kpi-aov-val').textContent = d.aovVal;
+          document.getElementById('kpi-aov-sub').textContent = d.aovSub;
+          document.getElementById('kpi-res-label').textContent = d.resLabel;
+          document.getElementById('kpi-res-val').textContent = d.resVal;
+          document.getElementById('kpi-res-sub').textContent = d.resSub;
+          document.getElementById('chart-subtitle').textContent = d.chartSub;
+        });
+      });
+
+      // Pause/Resume Orders Confirmation Dialog
+      let isPaused = false;
+      const pauseBtn = document.getElementById('pause-orders-btn');
+      const pauseDialog = document.getElementById('pause-dialog');
+      const closePauseDialog = document.getElementById('close-pause-dialog');
+      const cancelPauseBtn = document.getElementById('cancel-pause-btn');
+      const confirmPauseBtn = document.getElementById('confirm-pause-btn');
+      const statusBadge = document.getElementById('store-status-badge');
+
+      function openPauseDialog() {
+        if (isPaused) {
+          isPaused = false;
+          statusBadge.className = 'inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm font-medium shrink-0';
+          statusBadge.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i><span data-design-text-token="label-sm">營業中</span>';
+          pauseBtn.className = 'inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-danger border border-danger/40 font-label text-label-md hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger transition-colors duration-state-change';
+          pauseBtn.innerHTML = '<i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-md" class="hidden sm:inline">暫停接單</span>';
+          if (window.lucide) lucide.createIcons();
+          showToast('已恢復客戶端線上接單');
+          return;
+        }
+        pauseDialog.classList.remove('hidden');
+        pauseDialog.classList.add('flex');
+      }
+
+      function hidePauseDialog() {
+        pauseDialog.classList.add('hidden');
+        pauseDialog.classList.remove('flex');
+      }
+
+      pauseBtn.addEventListener('click', openPauseDialog);
+      closePauseDialog.addEventListener('click', hidePauseDialog);
+      cancelPauseBtn.addEventListener('click', hidePauseDialog);
+      confirmPauseBtn.addEventListener('click', () => {
+        isPaused = true;
+        hidePauseDialog();
+        statusBadge.className = 'inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm font-medium shrink-0';
+        statusBadge.innerHTML = '<i data-lucide="pause-circle" class="w-3.5 h-3.5" aria-hidden="true"></i><span data-design-text-token="label-sm">暫停接單中</span>';
+        pauseBtn.className = 'inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-md hover:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change';
+        pauseBtn.innerHTML = '<i data-lucide="play-circle" class="w-4 h-4" aria-hidden="true"></i><span data-design-text-token="label-md" class="hidden sm:inline">恢復接單</span>';
+        if (window.lucide) lucide.createIcons();
+        showToast('已暫停客戶端線上接單');
+      });
+    });
+
+    let pendingCount = 3;
+    function acceptOrder(btn, orderId) {
+      const row = btn.closest('tr');
+      if (!row) return;
+      const statusCell = row.querySelector('td:nth-child(5)');
+      const actionCell = row.querySelector('td:nth-child(7)');
+      if (statusCell) {
+        statusCell.innerHTML = '<span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm font-medium"><i data-lucide="flame" class="w-3.5 h-3.5" aria-hidden="true"></i><span>製作中</span></span>';
+      }
+      if (actionCell) {
+        actionCell.innerHTML = '<span class="font-label text-label-sm text-text-muted">已送至廚房</span>';
+      }
+      pendingCount = Math.max(0, pendingCount - 1);
+      const todoCountEl = document.getElementById('todo-pending-count');
+      const sidebarBadge = document.getElementById('sidebar-pending-badge');
+      if (todoCountEl) todoCountEl.textContent = pendingCount + ' 筆';
+      if (sidebarBadge) {
+        sidebarBadge.textContent = pendingCount;
+        if (pendingCount === 0) sidebarBadge.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+      showToast('已確認接單 ' + orderId + '，餐點已轉入製作中');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+
+
+</body></html>

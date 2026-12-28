@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登入後台 — 鮮甜日嚐 營運管理後台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb0bbf449c4b8ee6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C8D4C',
+        'primary-hover': '#3E6634',
+        'primary-active': '#235117',
+        'on-primary': '#021E00',
+        'primary-solid': '#3E6634',
+        'on-primary-solid': '#FFFFFF',
+        'primary-light': '#EAF1E6',
+        'secondary': '#A2AEA2',
+        'accent': '#D5A15D',
+        'sidebar': '#FFFFFF',
+        'on-sidebar': '#29352B',
+        'sidebar-muted': '#647065',
+        'sidebar-active': '#EAF1E6',
+        'background': '#F7F8F4',
+        'on-background': '#29352B',
+        'surface': '#FFFFFF',
+        'on-surface': '#29352B',
+        'surface-hover': '#F0F5EC',
+        'text-secondary': '#647065',
+        'text-muted': '#566157',
+        'border': '#E6EAE1',
+        'control-border': '#72796D',
+        'disabled-bg': '#F0F5EC',
+        'disabled-text': '#596054',
+        'success': '#235117',
+        'success-bg': '#EAF1E6',
+        'warning': '#7F5619',
+        'warning-bg': '#FFEEDD',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FFEDEA',
+        'info': '#3A5F7D',
+        'info-bg': '#EBF2F7',
+        'focus': '#235117',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'sidebar-width': '232px',
+        'sidebar-collapsed': '72px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'kpi': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['30px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '1.4', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '1.4', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.5', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '1.5', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.4', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <main class="min-h-screen flex flex-col items-center justify-center p-space-4 lg:p-space-6 bg-background">
+    <div class="w-full max-w-md flex flex-col gap-space-6">
+      <!-- Centered Login Card -->
+      <section aria-labelledby="login-title" class="bg-surface border border-border rounded-lg p-space-6 sm:p-space-8 shadow-sm flex flex-col gap-space-6">
+        <!-- Store Logo & Title -->
+        <header class="flex flex-col items-center text-center gap-space-3">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary-solid text-on-primary-solid">
+            <i data-lucide="utensils" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-space-1">
+            <h1 id="login-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">鮮甜日嚐 · 營運管理後台</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">請輸入單店管理員帳號與密碼以進入系統</p>
+          </div>
+        </header>
+
+        <!-- Error Alert (Hidden by default; neutral message without leaking account existence) -->
+        <div id="login-error" role="alert" class="hidden items-start gap-space-2 p-space-3 rounded-md bg-danger-bg text-danger border border-danger/30">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="login-error-text" data-design-text-token="label-sm" class="font-label text-label-sm">帳號或密碼錯誤，請重新確認後再試。</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-space-4" novalidate onsubmit="handleLogin(event)">
+          <div class="flex flex-col gap-space-1.5">
+            <label for="login-account" class="font-label text-label-md text-on-surface">管理員帳號 <span class="text-danger">*</span></label>
+            <input id="login-account" name="account" type="text" autocomplete="username" required placeholder="請輸入管理員帳號" class="h-11 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md placeholder:text-text-muted focus:border-focus focus:ring-focus">
+          </div>
+
+          <div class="flex flex-col gap-space-1.5">
+            <label for="login-password" class="font-label text-label-md text-on-surface">密碼 <span class="text-danger">*</span></label>
+            <div class="relative">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="請輸入密碼" class="w-full h-11 pl-space-3 pr-11 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md placeholder:text-text-muted focus:border-focus focus:ring-focus">
+              <button id="toggle-pwd-btn" type="button" onclick="togglePassword()" aria-label="顯示密碼" class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-sm text-text-muted hover:text-on-surface hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <i id="toggle-pwd-icon" data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <!-- COMPONENT: button-primary -->
+          <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-space-2 w-full inline-flex items-center justify-center gap-space-2 h-11 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">登入後台</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Subtle Prototype Notice -->
+      <p data-design-text-token="label-sm" class="text-center font-label text-label-sm text-text-muted">
+        原型範例頁面：尚未串接正式身份驗證 API（直接點擊「登入後台」可預覽錯誤或導向提示）
+      </p>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-pwd-btn');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? '隱藏密碼' : '顯示密碼');
+      btn.innerHTML = isHidden
+        ? '<i data-lucide="eye-off" class="w-4 h-4" aria-hidden="true"></i>'
+        : '<i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const acc = document.getElementById('login-account').value.trim();
+      const pwd = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+      const errText = document.getElementById('login-error-text');
+
+      if (!acc || !pwd) {
+        errText.textContent = '請輸入管理員帳號與密碼後再試。';
+        errBox.classList.remove('hidden');
+        errBox.classList.add('flex');
+        return;
+      }
+
+      if (pwd === 'demo') {
+        errBox.classList.add('hidden');
+        errBox.classList.remove('flex');
+        window.location.href = '../operations-dashboard/OperationsDashboard.html';
+        return;
+      }
+
+      errText.textContent = '帳號或密碼錯誤，請重新確認後再試。';
+      errBox.classList.remove('hidden');
+      errBox.classList.add('flex');
+    }
+  </script>
+
+
+</body></html>

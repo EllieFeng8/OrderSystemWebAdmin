@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>庫存採購 — 鮮甜日嚐 營運管理後台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb0bbf449c4b8ee6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C8D4C',
+        'primary-hover': '#3E6634',
+        'primary-active': '#235117',
+        'on-primary': '#021E00',
+        'primary-solid': '#3E6634',
+        'on-primary-solid': '#FFFFFF',
+        'primary-light': '#EAF1E6',
+        'secondary': '#A2AEA2',
+        'accent': '#D5A15D',
+        'sidebar': '#FFFFFF',
+        'on-sidebar': '#29352B',
+        'sidebar-muted': '#647065',
+        'sidebar-active': '#EAF1E6',
+        'background': '#F7F8F4',
+        'on-background': '#29352B',
+        'surface': '#FFFFFF',
+        'on-surface': '#29352B',
+        'surface-hover': '#F0F5EC',
+        'text-secondary': '#647065',
+        'text-muted': '#566157',
+        'border': '#E6EAE1',
+        'control-border': '#72796D',
+        'disabled-bg': '#F0F5EC',
+        'disabled-text': '#596054',
+        'success': '#235117',
+        'success-bg': '#EAF1E6',
+        'warning': '#7F5619',
+        'warning-bg': '#FFEEDD',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FFEDEA',
+        'info': '#3A5F7D',
+        'info-bg': '#EBF2F7',
+        'focus': '#235117',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'sidebar-width': '232px',
+        'sidebar-collapsed': '72px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'kpi': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['30px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '1.4', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '1.4', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.5', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '1.5', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.4', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar (Shell Parity) -->
+    <aside id="app-sidebar" aria-label="主導航" class="fixed inset-y-0 left-0 z-40 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="h-header-height px-space-4 flex items-center justify-between border-b border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-solid text-on-primary-solid shrink-0">
+            <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar text-balance">鮮甜日嚐</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted truncate">營運管理後台</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" aria-label="收合或展開側邊欄" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-sidebar transition-colors duration-state-change">
+          <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="關閉導航選單" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-space-4 px-space-3 flex flex-col gap-space-6">
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">營運管理</p>
+          <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">營運總覽</span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">菜單管理</span>
+          </a>
+          <a href="../order-management/OrderManagement.html" class="flex items-center justify-between gap-space-2 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-space-3 min-w-0">
+              <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="sidebar-label">訂單管理</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="../reservations/Reservations.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="calendar-clock" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">訂位與預訂</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">店鋪經營</p>
+          <a href="#inventory" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md bg-sidebar-active text-primary-solid font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="package" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="sidebar-label">庫存採購</span>
+          </a>
+          <a href="../finance/FinanceManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="wallet" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">財務管理</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">系統設定</p>
+          <a href="#settings" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">店鋪設定</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="p-space-4 border-t border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-2 text-sidebar-muted">
+          <span class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm">最後更新 18:28</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Shell Parity) -->
+      <header class="h-header-height bg-surface border-b border-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導航選單" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-border text-on-surface hover:bg-surface-hover">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div class="flex items-center gap-space-3 min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">鮮甜日嚐 · 台北大安店</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm">營業中</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-space-2 sm:gap-space-3 shrink-0">
+          <button type="button" onclick="showToast(&#39;已進入暫停接單確認流程&#39;)" class="inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-danger border border-danger/40 font-label text-label-md hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger transition-colors duration-state-change">
+            <i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="hidden sm:inline">暫停接單</span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;已開啟客戶端手機點餐預覽（原型範例）&#39;)" class="hidden md:inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-md hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">客戶端預覽</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="查看系統通知（有未讀通知）" onclick="showToast(&#39;目前有 3 項原物料低於安全庫存&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-hover hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-space-2 pl-space-2 border-l border-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-light text-primary-solid font-label text-label-md">林</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">林店長</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PageWrapper -->
+      <main class="flex-1 p-space-4 lg:p-space-6 max-w-[1440px] w-full mx-auto flex flex-col gap-space-6">
+        <!-- Prototype Notice -->
+        <div role="note" class="flex flex-wrap items-center justify-between gap-space-2 px-space-4 py-space-2 rounded-md bg-info-bg text-info border border-info/20">
+          <div class="flex items-center gap-space-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">原型範例資料：原物料庫存與採購單為模擬數據，尚未啟用 BOM 自動扣料模組。</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Asia/Taipei · 2026/12/10</span>
+        </div>
+
+        <!-- PageHeader -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">庫存採購</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">管理原物料安全庫存、入出庫異動、採購進貨與供應商聯絡資訊</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openAdjustModal(&#39;選擇原物料&#39;)" class="inline-flex items-center justify-center gap-space-2 h-10 px-space-4 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-lg hover:bg-surface-hover transition-colors duration-state-change">
+              <i data-lucide="arrow-left-right" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">庫存異動</span>
+            </button>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="showToast(&#39;已開啟新增採購單視窗（原型範例）&#39;)" class="inline-flex items-center justify-center gap-space-2 h-10 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">新增採購單</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Summary KPI Cards -->
+        <section aria-label="庫存摘要" class="grid grid-cols-1 sm:grid-cols-3 gap-space-4 items-stretch">
+          <article class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">庫存不足項目</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-danger-bg text-danger shrink-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">3 項</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-danger">低於安全庫存水位，建議補貨</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">待到貨採購單</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-info-bg text-info shrink-0">
+                <i data-lucide="truck" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">2 筆</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">預計明日上午 09:00 前送達</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-space-5 shadow-sm flex flex-col justify-between gap-space-2 h-full">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">即期品項提醒</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-warning-bg text-warning shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </header>
+            <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">1 項</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-warning">動物性鮮奶油將於 3 日內到期</p>
+          </article>
+        </section>
+
+        <!-- Sub-navigation Tabs -->
+        <div role="tablist" aria-label="庫存採購分頁" class="flex flex-wrap items-center gap-space-2 border-b border-border">
+          <button type="button" role="tab" aria-selected="true" data-tab="stock" class="inv-tab px-space-4 py-space-3 border-b-2 border-primary-solid text-on-surface font-label text-label-lg transition-colors duration-state-change">原物料庫存（6）</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="po" class="inv-tab px-space-4 py-space-3 border-b-2 border-transparent text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">採購單（3）</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="suppliers" class="inv-tab px-space-4 py-space-3 border-b-2 border-transparent text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">供應商（3）</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="logs" class="inv-tab px-space-4 py-space-3 border-b-2 border-transparent text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">庫存異動紀錄</button>
+        </div>
+
+        <!-- Panel 1: 原物料庫存 -->
+        <section id="panel-stock" role="tabpanel" class="flex flex-col gap-space-4">
+          <div class="bg-surface border border-border rounded-lg p-space-4 flex flex-wrap items-center gap-space-3">
+            <div class="relative flex-1 min-w-[220px] max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="inv-search" type="search" aria-label="搜尋物料名稱" placeholder="搜尋原物料名稱..." class="w-full h-10 pl-9 pr-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md placeholder:text-text-muted focus:border-focus focus:ring-focus">
+            </div>
+            <select id="inv-status-filter" aria-label="篩選庫存狀態" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+              <option value="all">全部狀態</option>
+              <option value="庫存不足">庫存不足</option>
+              <option value="即期提醒">即期提醒</option>
+              <option value="正常">正常</option>
+            </select>
+          </div>
+
+          <div class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[860px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">物料名稱</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">分類</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">現存量</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">安全庫存</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">最後更新</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-44">快速操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="inv-row hover:bg-surface-hover" data-name="新鮮甜羅勒" data-status="庫存不足">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">新鮮甜羅勒</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">生鮮蔬果</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-danger text-right tabular-nums">600 g</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">1,500 g</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/10 17:30</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-danger-bg text-danger font-label text-label-sm">庫存不足</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;新鮮甜羅勒&#39;, &#39;入庫&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">入庫</button>
+                      <button type="button" onclick="openAdjustModal(&#39;新鮮甜羅勒&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="inv-row hover:bg-surface-hover" data-name="低溫烘烤松子" data-status="庫存不足">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">低溫烘烤松子</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">乳製品與乾貨</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-danger text-right tabular-nums">350 g</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">800 g</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/10 16:10</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-danger-bg text-danger font-label text-label-sm">庫存不足</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;低溫烘烤松子&#39;, &#39;入庫&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">入庫</button>
+                      <button type="button" onclick="openAdjustModal(&#39;低溫烘烤松子&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="inv-row hover:bg-surface-hover" data-name="動物性鮮奶油" data-status="即期提醒">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">動物性鮮奶油</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">乳製品與乾貨</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">4 L</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">3 L</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/10 09:00</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">即期提醒</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;動物性鮮奶油&#39;, &#39;報廢&#39;)" class="h-8 px-space-3 rounded-md border border-danger/40 bg-surface text-danger hover:bg-danger-bg font-label text-label-sm">報廢</button>
+                      <button type="button" onclick="openAdjustModal(&#39;動物性鮮奶油&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="inv-row hover:bg-surface-hover" data-name="去骨雞腿排" data-status="庫存不足">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">去骨雞腿排</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">肉品海鮮</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-danger text-right tabular-nums">18 片</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">25 片</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/10 14:20</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-danger-bg text-danger font-label text-label-sm">庫存不足</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;去骨雞腿排&#39;, &#39;入庫&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">入庫</button>
+                      <button type="button" onclick="openAdjustModal(&#39;去骨雞腿排&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="inv-row hover:bg-surface-hover" data-name="義大利進口直麵" data-status="正常">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">義大利進口直麵</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">乳製品與乾貨</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">16 kg</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">8 kg</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/09 19:00</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">正常</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;義大利進口直麵&#39;, &#39;出庫&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">出庫</button>
+                      <button type="button" onclick="openAdjustModal(&#39;義大利進口直麵&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="inv-row hover:bg-surface-hover" data-name="中烘培濃縮咖啡豆" data-status="正常">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">中烘培濃縮咖啡豆</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">飲品原料</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">12 磅</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">5 磅</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted tabular-nums">12/09 10:15</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">正常</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex gap-space-2">
+                      <button type="button" onclick="openAdjustModal(&#39;中烘培濃縮咖啡豆&#39;, &#39;出庫&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">出庫</button>
+                      <button type="button" onclick="openAdjustModal(&#39;中烘培濃縮咖啡豆&#39;, &#39;盤點調整&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">盤點</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 2: 採購單 (Hidden by default) -->
+        <section id="panel-po" role="tabpanel" class="hidden flex-col gap-space-4">
+          <div class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[840px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">採購單號</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">供應商</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">品項與數量</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">採購總額</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">到貨狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">付款狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-36">操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">#PO-1211</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">鮮蔬農產行</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">新鮮甜羅勒 3 kg、綜合生菜 5 kg</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">NT$ 4,200</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">採購途中</span></td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">未付款</span></td>
+                  <td class="py-space-3 px-space-4 text-right"><button type="button" onclick="showToast(&#39;已確認 #PO-1211 到貨並更新庫存&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">確認入庫</button></td>
+                </tr>
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">#PO-1212</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">大安肉品批發</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">去骨雞腿排 50 片</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">NT$ 3,500</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">採購途中</span></td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">已付款</span></td>
+                  <td class="py-space-3 px-space-4 text-right"><button type="button" onclick="showToast(&#39;已確認 #PO-1212 到貨並更新庫存&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">確認入庫</button></td>
+                </tr>
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">#PO-1210</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">歐陸食材進口商</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">義大利直麵 20 kg、松露醬 6 罐</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">NT$ 6,800</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">已入庫</span></td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">已付款</span></td>
+                  <td class="py-space-3 px-space-4 text-right font-label text-label-sm text-text-muted">已結案</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 3: 供應商 (Hidden by default) -->
+        <section id="panel-suppliers" role="tabpanel" class="hidden flex-col gap-space-4">
+          <div class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[700px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">供應商名稱</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">聯絡人</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">電話</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">主要供應品項</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-36">操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">鮮蔬農產行</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">蔡先生</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">02-2701-8890</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">甜羅勒、綜合生菜、季節時蔬</td>
+                  <td class="py-space-3 px-space-4 text-right"><button type="button" onclick="showToast(&#39;建立鮮蔬農產行採購單&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">建立採購</button></td>
+                </tr>
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">大安肉品批發</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">劉小姐</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">02-2755-3321</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">去骨雞腿排、冷藏肉品</td>
+                  <td class="py-space-3 px-space-4 text-right"><button type="button" onclick="showToast(&#39;建立大安肉品批發採購單&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">建立採購</button></td>
+                </tr>
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">歐陸食材進口商</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">陳經理</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">02-2541-9012</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">義大利直麵、松露醬、松子、鮮奶油</td>
+                  <td class="py-space-3 px-space-4 text-right"><button type="button" onclick="showToast(&#39;建立歐陸食材進口商採購單&#39;)" class="h-8 px-space-3 rounded-md border border-border bg-surface hover:bg-surface-hover font-label text-label-sm">建立採購</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 4: 庫存異動紀錄 (Hidden by default) -->
+        <section id="panel-logs" role="tabpanel" class="hidden flex-col gap-space-4">
+          <div class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[720px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">異動時間</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">物料名稱</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">異動類型</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">異動數量</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">備註</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">12/10 17:30</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">新鮮甜羅勒</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">盤點調整</span></td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">-400 g</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">晚餐前備料領用</td>
+                </tr>
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">12/10 09:30</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">義大利進口直麵</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">採購入庫</span></td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">+20 kg</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">採購單 #PO-1210 到貨</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Inventory Adjustment Modal -->
+  <div id="adjust-modal" role="dialog" aria-modal="true" aria-labelledby="adjust-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/50 p-space-4">
+    <div class="bg-surface border border-border rounded-lg p-space-6 max-w-md w-full shadow-lg flex flex-col gap-space-4">
+      <header class="flex items-center justify-between gap-space-3 pb-space-3 border-b border-border">
+        <h2 id="adjust-modal-title" class="font-title text-title-lg text-on-surface">庫存異動</h2>
+        <button type="button" onclick="closeAdjustModal()" aria-label="關閉視窗" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-text-muted hover:bg-surface-hover">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form class="flex flex-col gap-space-4" onsubmit="event.preventDefault(); closeAdjustModal(); showToast(&#39;已記錄庫存異動並更新現存量&#39;);">
+        <div class="flex flex-col gap-space-1.5">
+          <label for="adj-item" class="font-label text-label-md text-on-surface">原物料名稱</label>
+          <input id="adj-item" type="text" readonly class="h-10 px-space-3 rounded-sm border border-border bg-disabled-bg text-on-surface font-body text-body-md">
+        </div>
+        <div class="grid grid-cols-2 gap-space-4">
+          <div class="flex flex-col gap-space-1.5">
+            <label for="adj-type" class="font-label text-label-md text-on-surface">異動類型</label>
+            <select id="adj-type" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+              <option>入庫</option>
+              <option>出庫</option>
+              <option>盤點調整</option>
+              <option>報廢</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-space-1.5">
+            <label for="adj-qty" class="font-label text-label-md text-on-surface">異動數量 <span class="text-danger">*</span></label>
+            <input id="adj-qty" type="number" min="1" required value="1" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-focus focus:ring-focus">
+          </div>
+        </div>
+        <div class="flex flex-col gap-space-1.5">
+          <label for="adj-note" class="font-label text-label-md text-on-surface">異動原因備註</label>
+          <input id="adj-note" type="text" placeholder="例如：每日備料領用、即期報廢" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+        </div>
+        <footer class="flex items-center justify-end gap-space-3 pt-space-2">
+          <button type="button" onclick="closeAdjustModal()" class="h-10 px-space-4 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-lg hover:bg-surface-hover">取消</button>
+          <button type="submit" class="h-10 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active">確認異動</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-space-6 right-space-6 z-50 hidden items-center gap-space-2 px-space-4 py-space-3 rounded-lg bg-primary-solid text-on-primary-solid shadow-lg font-label text-label-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      let isCollapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-sidebar-width', !isCollapsed);
+          sidebar.classList.toggle('w-sidebar-collapsed', isCollapsed);
+          document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        });
+      }
+
+      // Tabs switching
+      const tabs = document.querySelectorAll('.inv-tab');
+      const panels = {
+        stock: document.getElementById('panel-stock'),
+        po: document.getElementById('panel-po'),
+        suppliers: document.getElementById('panel-suppliers'),
+        logs: document.getElementById('panel-logs')
+      };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary-solid', 'text-on-surface', 'text-label-lg');
+            t.classList.add('border-transparent', 'text-text-secondary', 'text-label-md');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary-solid', 'text-on-surface', 'text-label-lg');
+          tab.classList.remove('border-transparent', 'text-text-secondary', 'text-label-md');
+          Object.values(panels).forEach((p) => { p.classList.add('hidden'); p.classList.remove('flex'); });
+          const target = panels[tab.dataset.tab];
+          if (target) { target.classList.remove('hidden'); target.classList.add('flex'); }
+        });
+      });
+
+      // Search & Status filter
+      const searchInput = document.getElementById('inv-search');
+      const statusFilter = document.getElementById('inv-status-filter');
+      function applyInvFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        document.querySelectorAll('.inv-row').forEach((row) => {
+          const matchQ = !q || row.dataset.name.toLowerCase().includes(q);
+          const matchSt = st === 'all' || row.dataset.status === st;
+          row.classList.toggle('hidden', !(matchQ && matchSt));
+        });
+      }
+      searchInput.addEventListener('input', applyInvFilters);
+      statusFilter.addEventListener('change', applyInvFilters);
+    });
+
+    function openAdjustModal(itemName, type = '入庫') {
+      document.getElementById('adj-item').value = itemName;
+      document.getElementById('adj-type').value = type;
+      const m = document.getElementById('adjust-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAdjustModal() {
+      const m = document.getElementById('adjust-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>訂位與預訂 — 鮮甜日嚐 營運管理後台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb0bbf449c4b8ee6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5C8D4C',
+        'primary-hover': '#3E6634',
+        'primary-active': '#235117',
+        'on-primary': '#021E00',
+        'primary-solid': '#3E6634',
+        'on-primary-solid': '#FFFFFF',
+        'primary-light': '#EAF1E6',
+        'secondary': '#A2AEA2',
+        'accent': '#D5A15D',
+        'sidebar': '#FFFFFF',
+        'on-sidebar': '#29352B',
+        'sidebar-muted': '#647065',
+        'sidebar-active': '#EAF1E6',
+        'background': '#F7F8F4',
+        'on-background': '#29352B',
+        'surface': '#FFFFFF',
+        'on-surface': '#29352B',
+        'surface-hover': '#F0F5EC',
+        'text-secondary': '#647065',
+        'text-muted': '#566157',
+        'border': '#E6EAE1',
+        'control-border': '#72796D',
+        'disabled-bg': '#F0F5EC',
+        'disabled-text': '#596054',
+        'success': '#235117',
+        'success-bg': '#EAF1E6',
+        'warning': '#7F5619',
+        'warning-bg': '#FFEEDD',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FFEDEA',
+        'info': '#3A5F7D',
+        'info-bg': '#EBF2F7',
+        'focus': '#235117',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'sidebar-width': '232px',
+        'sidebar-collapsed': '72px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'kpi': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['30px', { lineHeight: '1.2', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '1.4', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '1.4', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.5', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '1.5', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '1.4', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar (Shell Parity) -->
+    <aside id="app-sidebar" aria-label="主導航" class="fixed inset-y-0 left-0 z-40 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar border-r border-border flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter">
+      <div class="h-header-height px-space-4 flex items-center justify-between border-b border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-solid text-on-primary-solid shrink-0">
+            <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div class="sidebar-label min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar text-balance">鮮甜日嚐</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted truncate">營運管理後台</p>
+          </div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" aria-label="收合或展開側邊欄" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-sidebar transition-colors duration-state-change">
+          <i data-lucide="panel-left-close" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <button id="mobile-close-btn" type="button" aria-label="關閉導航選單" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-space-4 px-space-3 flex flex-col gap-space-6">
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">營運管理</p>
+          <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">營運總覽</span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">菜單管理</span>
+          </a>
+          <a href="../order-management/OrderManagement.html" class="flex items-center justify-between gap-space-2 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-space-3 min-w-0">
+              <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="sidebar-label">訂單管理</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="#reservations" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md bg-sidebar-active text-primary-solid font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="calendar-clock" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="sidebar-label">訂位與預訂</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">店鋪經營</p>
+          <a href="#inventory" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">庫存採購</span>
+          </a>
+          <a href="#finance" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="wallet" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">財務管理</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-space-1">
+          <p data-design-text-token="label-sm" class="sidebar-label px-space-3 pb-space-1 font-label text-label-sm text-sidebar-muted">系統設定</p>
+          <a href="#settings" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-md text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="sidebar-label">店鋪設定</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="p-space-4 border-t border-sidebar-active/60 shrink-0">
+        <div class="flex items-center gap-space-2 text-sidebar-muted">
+          <span class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="sidebar-label font-label text-label-sm">最後更新 18:28</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Shell Parity) -->
+      <header class="h-header-height bg-surface border-b border-border px-space-4 lg:px-space-6 flex items-center justify-between gap-space-4 sticky top-0 z-20 shrink-0">
+        <div class="flex items-center gap-space-3 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導航選單" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-border text-on-surface hover:bg-surface-hover">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <div class="flex items-center gap-space-3 min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">鮮甜日嚐 · 台北大安店</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm shrink-0">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm">營業中</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-space-2 sm:gap-space-3 shrink-0">
+          <button type="button" onclick="showToast(&#39;已進入暫停接單確認流程&#39;)" class="inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-danger border border-danger/40 font-label text-label-md hover:bg-danger-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger transition-colors duration-state-change">
+            <i data-lucide="pause-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="hidden sm:inline">暫停接單</span>
+          </button>
+
+          <button type="button" onclick="showToast(&#39;已開啟客戶端手機點餐預覽（原型範例）&#39;)" class="hidden md:inline-flex items-center justify-center gap-space-2 h-9 px-space-3 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-md hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">客戶端預覽</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="查看系統通知（有未讀通知）" onclick="showToast(&#39;目前有 1 組訂位已逾時 15 分鐘、2 組即將到店&#39;)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-hover hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-space-2 pl-space-2 border-l border-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-light text-primary-solid font-label text-label-md">林</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">林店長</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PageWrapper -->
+      <main class="flex-1 p-space-4 lg:p-space-6 max-w-[1440px] w-full mx-auto flex flex-col gap-space-6">
+        <!-- Prototype Notice -->
+        <div role="note" class="flex flex-wrap items-center justify-between gap-space-2 px-space-4 py-space-2 rounded-md bg-info-bg text-info border border-info/20">
+          <div class="flex items-center gap-space-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">原型範例資料：訂位與預訂列表為模擬數據，尚未串接正式後端 API。</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Asia/Taipei · 2026/12/10 18:28</span>
+        </div>
+
+        <!-- PageHeader -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">訂位與預訂</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">管理今日桌位預約、電話手動訂位、報到狀態與餐點預訂取餐</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-3">
+            <!-- Date Picker -->
+            <div class="flex items-center gap-space-2">
+              <label for="res-date" class="sr-only">選擇日期</label>
+              <input id="res-date" type="date" value="2026-12-10" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-focus focus:ring-focus">
+            </div>
+
+            <!-- Primary Action -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openBookingModal()" class="inline-flex items-center justify-center gap-space-2 h-10 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">新增電話訂位</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Two Tabs: 訂位管理 / 餐點預訂 -->
+        <div role="tablist" aria-label="訂位與預訂分頁" class="flex items-center gap-space-2 border-b border-border">
+          <button type="button" role="tab" aria-selected="true" data-tab="bookings" class="res-tab px-space-4 py-space-3 border-b-2 border-primary-solid text-on-surface font-label text-label-lg transition-colors duration-state-change">訂位管理（5）</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="preorders" class="res-tab px-space-4 py-space-3 border-b-2 border-transparent text-text-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change">餐點預訂（3）</button>
+        </div>
+
+        <!-- Panel 1: 訂位管理 -->
+        <section id="panel-bookings" role="tabpanel" class="flex flex-col gap-space-4">
+          <!-- FilterBar -->
+          <div class="bg-surface border border-border rounded-lg p-space-4 flex flex-col lg:flex-row lg:items-center justify-between gap-space-3">
+            <div class="flex flex-wrap items-center gap-space-3 flex-1">
+              <div class="relative flex-1 min-w-[220px] max-w-sm">
+                <i data-lucide="search" class="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="booking-search" type="search" aria-label="搜尋顧客姓名或電話" placeholder="搜尋姓名或電話末四碼..." class="w-full h-10 pl-9 pr-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md placeholder:text-text-muted focus:border-focus focus:ring-focus">
+              </div>
+
+              <select id="booking-status-filter" aria-label="篩選訂位狀態" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+                <option value="all">全部狀態</option>
+                <option value="已逾時">已逾時</option>
+                <option value="即將到店">即將到店</option>
+                <option value="已確認">已確認</option>
+                <option value="已報到">已報到</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-space-2">
+              <span class="inline-flex items-center gap-space-1.5 px-space-3 py-1 rounded-full bg-danger-bg text-danger font-label text-label-sm">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>逾時未到：1 組</span>
+              </span>
+              <span class="inline-flex items-center gap-space-1.5 px-space-3 py-1 rounded-full bg-info-bg text-info font-label text-label-sm">
+                <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>即將到店：2 組</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Bookings Table (Ordered by urgency: 逾時 / 即將到店 first) -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[900px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-36">預約時間</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">顧客姓名／電話</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-20">人數</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">桌位</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">特殊需求／訂金</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-32">狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-56">操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <!-- Row 1: 逾時 -->
+                <tr class="booking-row hover:bg-surface-hover transition-colors duration-state-change" data-query="王志明 0918223456" data-status="已逾時">
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">18:10</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger">已逾時 18 分鐘</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">王志明 先生</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">0918-223-456</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">4 位</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">B3 桌</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">需要兒童座椅 × 1 · 無訂金</td>
+                  <td class="py-space-3 px-space-4 w-32 status-cell">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-danger-bg text-danger font-label text-label-sm">
+                      <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">已逾時</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex items-center justify-end gap-space-2">
+                      <button type="button" onclick="markCheckedIn(this, &#39;王志明&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">報到入座</button>
+                      <button type="button" onclick="markNoShow(this, &#39;王志明&#39;)" class="h-8 px-space-3 rounded-md bg-surface text-danger border border-danger/40 hover:bg-danger-bg font-label text-label-sm">未到店</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: 即將到店 (未安排桌位) -->
+                <tr class="booking-row hover:bg-surface-hover transition-colors duration-state-change" data-query="林雅婷 0922887110" data-status="即將到店">
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">18:30</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-info">2 分鐘後到店</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">林雅婷 小姐</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">0922-887-110</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">2 位</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-warning">待安排</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">希望靠窗座位 · 訂金 NT$ 500</td>
+                  <td class="py-space-3 px-space-4 w-32 status-cell">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">即將到店</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex items-center justify-end gap-space-2">
+                      <button type="button" onclick="openBookingModal(&#39;林雅婷 小姐&#39;, &#39;18:30&#39;)" class="h-8 px-space-3 rounded-md bg-primary-light text-primary-solid hover:bg-secondary/40 font-label text-label-sm">安排桌位</button>
+                      <button type="button" onclick="markCheckedIn(this, &#39;林雅婷&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">報到</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: 即將到店 -->
+                <tr class="booking-row hover:bg-surface-hover transition-colors duration-state-change" data-query="陳建宏 0933445901" data-status="即將到店">
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">18:45</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-info">17 分鐘後到店</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">陳建宏 先生</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">0933-445-901</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">6 位</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">C1 桌</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">慶生聚餐 · 訂金 NT$ 1,000</td>
+                  <td class="py-space-3 px-space-4 w-32 status-cell">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">即將到店</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex items-center justify-end gap-space-2">
+                      <button type="button" onclick="markCheckedIn(this, &#39;陳建宏&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">報到入座</button>
+                      <button type="button" onclick="showToast(&#39;已取消陳建宏訂位（將通知退還訂金）&#39;)" class="h-8 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-sm">取消</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: 已確認 -->
+                <tr class="booking-row hover:bg-surface-hover transition-colors duration-state-change" data-query="黃品妍 0955112334" data-status="已確認">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">19:30</td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">黃品妍 小姐</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">0955-112-334</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">3 位</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">A2 桌</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted">無特殊需求 · 無訂金</td>
+                  <td class="py-space-3 px-space-4 w-32 status-cell">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">
+                      <i data-lucide="calendar-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">已確認</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <div class="inline-flex items-center justify-end gap-space-2">
+                      <button type="button" onclick="openBookingModal(&#39;黃品妍 小姐&#39;, &#39;19:30&#39;)" class="h-8 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-sm">換桌</button>
+                      <button type="button" onclick="showToast(&#39;已發送訂位提醒簡訊給黃品妍小姐&#39;)" class="h-8 px-space-3 rounded-md bg-surface text-on-surface border border-border hover:bg-surface-hover font-label text-label-sm">提醒</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: 已報到 -->
+                <tr class="booking-row hover:bg-surface-hover transition-colors duration-state-change" data-query="張家豪 0910778899" data-status="已報到">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary tabular-nums">17:45</td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">張家豪 先生</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">0910-778-899</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary text-right tabular-nums">2 位</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-secondary">A1 桌</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-text-muted">已入座點餐</td>
+                  <td class="py-space-3 px-space-4 w-32 status-cell">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">已報到</span>
+                    </span>
+                  </td>
+                  <td class="py-space-3 px-space-4 text-right font-label text-label-sm text-text-muted">17:48 已入座</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 2: 餐點預訂 (Hidden by default) -->
+        <section id="panel-preorders" role="tabpanel" class="hidden flex-col gap-space-4">
+          <div class="bg-surface border border-border rounded-lg overflow-x-auto shadow-sm">
+            <table class="w-full border-collapse text-left min-w-[880px]">
+              <thead>
+                <tr class="border-b border-border bg-background/60">
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-36">預計取餐時間</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">顧客姓名／電話</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary">預訂餐點與數量</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right">總金額</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">付款狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary w-28">處理狀態</th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-md text-text-secondary text-right w-44">操作</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-body text-body-md text-on-surface tabular-nums">18:45</span>
+                      <span class="font-label text-label-sm text-info">17 分鐘後取餐</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-body text-body-md text-on-surface">吳思穎 小姐</span>
+                      <span class="font-label text-label-sm text-text-muted tabular-nums">0966-123-789</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">松露野菇燉飯 × 3、爐烤雞腿溫沙拉 × 2</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">NT$ 1,780</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm">已付款</span></td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-info-bg text-info font-label text-label-sm">製作中</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <button type="button" onclick="showToast(&#39;已標記吳思穎小姐預訂餐點備妥&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">標記已備妥</button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-hover">
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface tabular-nums">19:15</td>
+                  <td class="py-space-3 px-space-4">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-body text-body-md text-on-surface">鄭宇軒 先生</span>
+                      <span class="font-label text-label-sm text-text-muted tabular-nums">0972-554-120</span>
+                    </div>
+                  </td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface">青醬松子義大利麵 × 4、西西里咖啡 × 4</td>
+                  <td class="py-space-3 px-space-4 font-body text-body-md text-on-surface text-right tabular-nums">NT$ 2,000</td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">未付款</span></td>
+                  <td class="py-space-3 px-space-4"><span class="inline-flex items-center px-space-2 py-space-1 rounded-full bg-warning-bg text-warning font-label text-label-sm">待確認</span></td>
+                  <td class="py-space-3 px-space-4 text-right">
+                    <button type="button" onclick="showToast(&#39;已確認鄭宇軒先生預訂訂單&#39;)" class="h-8 px-space-3 rounded-md bg-primary-solid text-on-primary-solid hover:bg-primary-active font-label text-label-sm">確認預訂</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Assign Table Modal (with Capacity/Table Conflict Detection) -->
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/50 p-space-4">
+    <div class="bg-surface border border-border rounded-lg p-space-6 max-w-lg w-full shadow-lg flex flex-col gap-space-4">
+      <header class="flex items-center justify-between gap-space-3 pb-space-3 border-b border-border">
+        <h2 id="booking-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">新增電話訂位</h2>
+        <button type="button" onclick="closeBookingModal()" aria-label="關閉訂位視窗" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-text-muted hover:bg-surface-hover hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <form class="flex flex-col gap-space-4" onsubmit="event.preventDefault(); submitBooking();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-4">
+          <div class="flex flex-col gap-space-1.5">
+            <label for="bk-name" class="font-label text-label-md text-on-surface">顧客姓名 <span class="text-danger">*</span></label>
+            <input id="bk-name" type="text" required placeholder="例如：林先生" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+          </div>
+          <div class="flex flex-col gap-space-1.5">
+            <label for="bk-phone" class="font-label text-label-md text-on-surface">聯絡電話 <span class="text-danger">*</span></label>
+            <input id="bk-phone" type="tel" required placeholder="09xx-xxx-xxx" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-focus focus:ring-focus">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-4">
+          <div class="flex flex-col gap-space-1.5">
+            <label for="bk-time" class="font-label text-label-md text-on-surface">預約時段 <span class="text-danger">*</span></label>
+            <select id="bk-time" onchange="checkTableConflict()" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-focus focus:ring-focus">
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-space-1.5">
+            <label for="bk-guests" class="font-label text-label-md text-on-surface">用餐人數 <span class="text-danger">*</span></label>
+            <input id="bk-guests" type="number" min="1" max="12" value="2" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-focus focus:ring-focus">
+          </div>
+          <div class="flex flex-col gap-space-1.5">
+            <label for="bk-table" class="font-label text-label-md text-on-surface">指定桌位</label>
+            <select id="bk-table" onchange="checkTableConflict()" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+              <option value="A3">A3 桌（4 人座）</option>
+              <option value="B2">B2 桌（4 人座）</option>
+              <option value="B4">B4 桌（2 人座 · 空桌）</option>
+              <option value="C2">C2 桌（6 人座 · 空桌）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Conflict Alert (Shown when 18:30 + A3 is picked) -->
+        <div id="table-conflict-alert" role="alert" class="flex items-start gap-space-2 p-space-3 rounded-md bg-danger-bg text-danger border border-danger/30">
+          <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm">桌位衝突：A3 桌於 18:30 時段已有現場用餐客人（預計 19:10 釋出），請改選 B4 桌、C2 桌或調整時段。</p>
+        </div>
+
+        <div class="flex flex-col gap-space-1.5">
+          <label for="bk-note" class="font-label text-label-md text-on-surface">特殊需求備註</label>
+          <input id="bk-note" type="text" placeholder="例如：兒童座椅、過敏食材或慶生需求" class="h-10 px-space-3 rounded-sm border border-control-border bg-surface text-on-surface font-body text-body-md focus:border-focus focus:ring-focus">
+        </div>
+
+        <footer class="flex items-center justify-end gap-space-3 pt-space-2">
+          <button type="button" onclick="closeBookingModal()" class="h-10 px-space-4 rounded-md bg-surface text-on-surface border border-control-border font-label text-label-lg hover:bg-surface-hover">取消</button>
+          <button id="submit-booking-btn" type="submit" disabled class="h-10 px-space-4 rounded-md bg-disabled-bg text-disabled-text font-label text-label-lg cursor-not-allowed">儲存訂位</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-space-6 right-space-6 z-50 hidden items-center gap-space-2 px-space-4 py-space-3 rounded-lg bg-primary-solid text-on-primary-solid shadow-lg font-label text-label-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0" aria-hidden="true"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Sidebar controls
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      let isCollapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-sidebar-width', !isCollapsed);
+          sidebar.classList.toggle('w-sidebar-collapsed', isCollapsed);
+          document.querySelectorAll('.sidebar-label').forEach((el) => el.classList.toggle('hidden', isCollapsed));
+        });
+      }
+
+      // Tabs switching
+      const tabs = document.querySelectorAll('.res-tab');
+      const panels = { bookings: document.getElementById('panel-bookings'), preorders: document.getElementById('panel-preorders') };
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary-solid', 'text-on-surface', 'text-label-lg');
+            t.classList.add('border-transparent', 'text-text-secondary', 'text-label-md');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary-solid', 'text-on-surface', 'text-label-lg');
+          tab.classList.remove('border-transparent', 'text-text-secondary', 'text-label-md');
+          Object.values(panels).forEach((p) => { p.classList.add('hidden'); p.classList.remove('flex'); });
+          const target = panels[tab.dataset.tab];
+          if (target) { target.classList.remove('hidden'); target.classList.add('flex'); }
+        });
+      });
+
+      // Booking search & status filter
+      const searchInput = document.getElementById('booking-search');
+      const statusFilter = document.getElementById('booking-status-filter');
+      function applyBookingFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        document.querySelectorAll('.booking-row').forEach((row) => {
+          const matchQ = !q || row.dataset.query.toLowerCase().includes(q);
+          const matchSt = st === 'all' || row.dataset.status === st;
+          row.classList.toggle('hidden', !(matchQ && matchSt));
+        });
+      }
+      searchInput.addEventListener('input', applyBookingFilters);
+      statusFilter.addEventListener('change', applyBookingFilters);
+    });
+
+    function markCheckedIn(btn, name) {
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('.status-cell');
+      statusCell.innerHTML = '<span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-bg text-success font-label text-label-sm"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i><span data-design-text-token="label-sm">已報到</span></span>';
+      btn.parentElement.innerHTML = '<span class="font-label text-label-sm text-text-muted">剛剛已入座</span>';
+      if (window.lucide) lucide.createIcons();
+      showToast(name + ' 已完成報到入座');
+    }
+
+    function markNoShow(btn, name) {
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('.status-cell');
+      statusCell.innerHTML = '<span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-disabled-bg text-text-secondary font-label text-label-sm"><i data-lucide="user-x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i><span data-design-text-token="label-sm">未到店</span></span>';
+      btn.parentElement.innerHTML = '<span class="font-label text-label-sm text-text-muted">已釋出桌位</span>';
+      if (window.lucide) lucide.createIcons();
+      showToast('已標記 ' + name + ' 為未到店，桌位已釋出');
+    }
+
+    function openBookingModal(name = '', time = '18:30') {
+      document.getElementById('booking-modal-title').textContent = name ? '安排桌位：' + name : '新增電話訂位';
+      if (name) document.getElementById('bk-name').value = name;
+      if (time) document.getElementById('bk-time').value = time;
+      checkTableConflict();
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function checkTableConflict() {
+      const time = document.getElementById('bk-time').value;
+      const table = document.getElementById('bk-table').value;
+      const alertBox = document.getElementById('table-conflict-alert');
+      const submitBtn = document.getElementById('submit-booking-btn');
+      const hasConflict = time === '18:30' && (table === 'A3' || table === 'B2');
+      alertBox.classList.toggle('hidden', !hasConflict);
+      alertBox.classList.toggle('flex', hasConflict);
+      submitBtn.disabled = hasConflict;
+      if (hasConflict) {
+        submitBtn.className = 'h-10 px-space-4 rounded-md bg-disabled-bg text-disabled-text font-label text-label-lg cursor-not-allowed';
+      } else {
+        submitBtn.className = 'h-10 px-space-4 rounded-md bg-primary-solid text-on-primary-solid font-label text-label-lg hover:bg-primary-active';
+      }
+    }
+
+    function submitBooking() {
+      closeBookingModal();
+      showToast('已儲存訂位並安排桌位');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+
+
+</body></html>
